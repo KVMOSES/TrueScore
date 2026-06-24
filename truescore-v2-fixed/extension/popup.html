@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>TrueScore v2</title>
+  <link rel="stylesheet" href="popup.css"/>
+</head>
+<body>
+<div class="wrap">
+  <header class="hdr">
+    <div class="logo">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      TrueScore <span class="v2tag">v2</span>
+    </div>
+    <label class="tog" aria-label="Toggle">
+      <input type="checkbox" id="tog" checked/>
+      <span class="tog-sl"></span>
+    </label>
+  </header>
+
+  <div id="banner" class="banner idle">
+    <span id="b-icon">🔄</span>
+    <span id="b-text">Open an Amazon product page to scan.</span>
+  </div>
+
+  <div id="panel" class="panel hidden">
+    <div class="score-row">
+      <div class="score-box">
+        <div class="sc-lbl">Amazon Rating</div>
+        <div class="sc-num faded" id="p-orig">–</div>
+      </div>
+      <div class="arrow">→</div>
+      <div class="score-box score-main">
+        <div class="sc-lbl">TrueScore™</div>
+        <div class="sc-num" id="p-true">–</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><span class="s-n" id="p-total">0</span><span class="s-l">Scanned</span></div>
+      <div class="stat fake"><span class="s-n" id="p-fake">0</span><span class="s-l">Fake</span></div>
+      <div class="stat sus"><span class="s-n" id="p-sus">0</span><span class="s-l">Suspicious</span></div>
+      <div class="stat real"><span class="s-n" id="p-real">0</span><span class="s-l">Authentic</span></div>
+    </div>
+    <div id="p-inflation" class="inflation hidden"></div>
+    <div id="p-conf" class="conf-row"></div>
+    <div id="p-meta" class="meta"></div>
+  </div>
+
+  <div class="backend-row">
+    <div class="be-dot" id="be-dot"></div>
+    <span id="be-status">Checking backend…</span>
+    <a href="http://localhost:8000/docs" target="_blank" id="be-link" class="be-link hidden">Open API Docs ↗</a>
+  </div>
+
+  <footer class="ftr">TrueScore v2.0 &nbsp;·&nbsp; <a href="https://github.com" target="_blank">GitHub</a></footer>
+</div>
+<script src="popup.js"></script>
+</body>
+</html>

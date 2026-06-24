@@ -1,0 +1,347 @@
+/* ============================================================
+   TrueScore v2 – styles.css
+   All classes namespaced ts2- to avoid Amazon collisions
+   ============================================================ */
+
+/* ── Review card states ─────────────────────────────────── */
+.ts2-fake {
+  border: 2px solid #ef4444 !important;
+  border-radius: 8px !important;
+  background: rgba(239,68,68,0.04) !important;
+  position: relative;
+}
+.ts2-suspicious {
+  border: 2px solid #f59e0b !important;
+  border-radius: 8px !important;
+  background: rgba(245,158,11,0.04) !important;
+}
+.ts2-real {
+  border-left: 3px solid #22c55e !important;
+}
+
+/* ── Blur ────────────────────────────────────────────────── */
+.ts2-blur {
+  filter: blur(3px);
+  transition: filter .25s;
+  user-select: none;
+  pointer-events: none;
+}
+.ts2-fake:hover .ts2-blur {
+  filter: none;
+  pointer-events: auto;
+}
+
+/* ── Badges ──────────────────────────────────────────────── */
+.ts2-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: -apple-system, 'Segoe UI', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 9px 2px 7px;
+  border-radius: 100px;
+  margin: 3px 0 2px 6px;
+  vertical-align: middle;
+  letter-spacing: .2px;
+  position: relative;
+  cursor: default;
+  animation: ts2-pop .25s cubic-bezier(.175,.885,.32,1.275) both;
+}
+.ts2-badge-fake       { background:#ef4444; color:#fff; box-shadow:0 1px 6px rgba(239,68,68,.4); }
+.ts2-badge-suspicious { background:#f59e0b; color:#fff; box-shadow:0 1px 6px rgba(245,158,11,.4); }
+.ts2-badge-real       { background:#22c55e; color:#fff; box-shadow:0 1px 6px rgba(34,197,94,.35); opacity:.9; }
+
+/* ── Signal tooltip (shown on badge hover) ───────────────── */
+.ts2-tooltip {
+  display: none;
+  position: absolute;
+  left: 0; top: calc(100% + 4px);
+  background: #0f172a;
+  border: 1px solid rgba(255,255,255,.1);
+  border-radius: 10px;
+  padding: 10px 12px;
+  min-width: 220px;
+  z-index: 99999;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5);
+}
+.ts2-badge:hover .ts2-tooltip { display: block; }
+.ts2-tip-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  color: #94a3b8;
+  font-family: -apple-system, 'Segoe UI', sans-serif;
+}
+.ts2-tip-label { width: 82px; flex-shrink: 0; }
+.ts2-tip-pct   { width: 28px; text-align: right; flex-shrink: 0; }
+
+/* ── Bar components ──────────────────────────────────────── */
+.ts2-bar-track {
+  flex: 1;
+  height: 5px;
+  background: rgba(255,255,255,.1);
+  border-radius: 100px;
+  overflow: hidden;
+}
+.ts2-bar {
+  height: 100%;
+  border-radius: 100px;
+  transition: width .5s ease;
+}
+.ts2-bar-red    { background: #ef4444; }
+.ts2-bar-yellow { background: #f59e0b; }
+.ts2-bar-green  { background: #22c55e; }
+
+/* ══════════════════════════════════════════════════════════
+   TRUESCORE WIDGET
+   ══════════════════════════════════════════════════════════ */
+.ts2-widget {
+  all: initial;
+  display: block;
+  font-family: 'SF Pro Display', -apple-system, 'Segoe UI', sans-serif;
+  margin: 20px 0;
+  max-width: 680px;
+  width: 100%;
+  position: relative;
+  z-index: 9999;
+  animation: ts2-in .45s cubic-bezier(.22,1,.36,1) both;
+}
+
+.ts2-w-inner {
+  background: #0b0f1a;
+  border: 1px solid rgba(99,102,241,.25);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.04), 0 20px 50px rgba(0,0,0,.5);
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.ts2-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  background: linear-gradient(90deg, #1e1b4b, #312e81);
+  border-bottom: 1px solid rgba(99,102,241,.2);
+}
+.ts2-logo {
+  font-size: 14px;
+  font-weight: 800;
+  color: #e0e7ff;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  letter-spacing: -.3px;
+}
+.ts2-v2 {
+  background: rgba(99,102,241,.4);
+  border: 1px solid rgba(99,102,241,.6);
+  border-radius: 4px;
+  padding: 0 5px;
+  font-size: 9px;
+  letter-spacing: .5px;
+  color: #a5b4fc;
+}
+.ts2-conf {
+  margin-left: auto;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .8px;
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+.ts2-conf-high   { background:rgba(34,197,94,.2);   color:#4ade80; border:1px solid rgba(34,197,94,.3); }
+.ts2-conf-medium { background:rgba(245,158,11,.2);  color:#fcd34d; border:1px solid rgba(245,158,11,.3); }
+.ts2-conf-low    { background:rgba(148,163,184,.15); color:#94a3b8; border:1px solid rgba(148,163,184,.2); font-size:8px; }
+.ts2-close {
+  all: unset;
+  cursor: pointer;
+  color: rgba(255,255,255,.4);
+  font-size: 13px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  transition: background .15s;
+  margin-left: 6px;
+}
+.ts2-close:hover { background:rgba(255,255,255,.1); color:#fff; }
+
+/* ── Scores row ─────────────────────────────────────────── */
+.ts2-scores {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px 10px;
+}
+.ts2-score-block {
+  flex: 1;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 10px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.ts2-score-main {
+  border-color: rgba(99,102,241,.3);
+  background: rgba(99,102,241,.06);
+}
+.ts2-score-label {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #475569;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.ts2-score-num {
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1;
+  margin-bottom: 3px;
+}
+.ts2-score-faded  { color: #94a3b8; }
+.ts2-score-red    { color: #f87171; }
+.ts2-score-green  { color: #4ade80; }
+.ts2-score-neutral{ color: #818cf8; }
+.ts2-stars {
+  font-size: 14px;
+  color: #fbbf24;
+  letter-spacing: 1px;
+}
+.ts2-arrow { font-size: 20px; color: #334155; flex-shrink: 0; }
+
+/* ── Inflation warning ──────────────────────────────────── */
+.ts2-inflation {
+  margin: 0 18px 10px;
+  background: rgba(239,68,68,.1);
+  border: 1px solid rgba(239,68,68,.2);
+  border-radius: 7px;
+  padding: 7px 12px;
+  font-size: 12px;
+  color: #fca5a5;
+}
+
+/* ── Stats row ──────────────────────────────────────────── */
+.ts2-stats {
+  display: flex;
+  gap: 6px;
+  padding: 0 18px 14px;
+}
+.ts2-stat {
+  flex: 1;
+  background: rgba(255,255,255,.03);
+  border: 1px solid rgba(255,255,255,.06);
+  border-radius: 8px;
+  padding: 8px 4px;
+  text-align: center;
+}
+.ts2-stat-n { font-size: 22px; font-weight: 900; color: #e2e8f0; }
+.ts2-stat-l { font-size: 9px; text-transform: uppercase; letter-spacing: .5px; color: #475569; font-weight: 700; }
+.ts2-stat-fake .ts2-stat-n { color: #f87171; }
+.ts2-stat-sus  .ts2-stat-n { color: #fcd34d; }
+.ts2-stat-real .ts2-stat-n { color: #4ade80; }
+
+/* ── Signal summary bars ────────────────────────────────── */
+.ts2-signal-summary {
+  padding: 10px 18px 16px;
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+.ts2-sig-title {
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .8px;
+  color: #334155;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.ts2-sig-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 5px;
+  font-size: 11px;
+  color: #64748b;
+}
+.ts2-sig-lbl { width: 100px; flex-shrink: 0; }
+.ts2-sig-pct { width: 28px; text-align: right; flex-shrink: 0; color: #94a3b8; }
+
+/* ── Scanning state ─────────────────────────────────────── */
+.ts2-scanning .ts2-w-inner {
+  border-color: rgba(99,102,241,.3);
+  padding: 14px 18px;
+}
+.ts2-scan-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.ts2-scan-text { font-size: 13px; color: #94a3b8; }
+.ts2-scan-text strong { color: #e2e8f0; }
+.ts2-signal-grid {
+  display: flex;
+  gap: 8px;
+}
+.ts2-sig-item {
+  flex: 1;
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,255,255,.07);
+  border-radius: 8px;
+  padding: 8px 4px;
+  text-align: center;
+  font-size: 16px;
+  opacity: .35;
+  transition: opacity .3s, border-color .3s, background .3s;
+}
+.ts2-sig-item small {
+  display: block;
+  font-size: 9px;
+  color: #64748b;
+  margin-top: 2px;
+  font-family: -apple-system, sans-serif;
+}
+.ts2-sig-active {
+  opacity: 1 !important;
+  border-color: rgba(99,102,241,.5) !important;
+  background: rgba(99,102,241,.1) !important;
+}
+
+/* ── Spinner ─────────────────────────────────────────────── */
+.ts2-spinner {
+  width: 16px; height: 16px;
+  border: 2px solid rgba(99,102,241,.3);
+  border-top-color: #818cf8;
+  border-radius: 50%;
+  animation: ts2-spin .7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Error state ─────────────────────────────────────────── */
+.ts2-error .ts2-w-inner { border-color: rgba(239,68,68,.3); }
+.ts2-err-msg {
+  padding: 14px 18px;
+  font-size: 13px;
+  color: #fca5a5;
+  line-height: 1.6;
+}
+.ts2-err-msg code {
+  background: rgba(255,255,255,.08);
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: #e2e8f0;
+}
+
+/* ── Animations ──────────────────────────────────────────── */
+@keyframes ts2-in {
+  from { opacity:0; transform:translateY(-12px) scale(.98); }
+  to   { opacity:1; transform:none; }
+}
+@keyframes ts2-pop {
+  from { opacity:0; transform:scale(.7); }
+  to   { opacity:1; transform:none; }
+}
+@keyframes ts2-spin {
+  to { transform: rotate(360deg); }
+}
